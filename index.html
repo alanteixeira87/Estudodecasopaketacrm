@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paketá CRM - Sistema de Gestão de Contratos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #a5b4fc;
+            --secondary: #64748b;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --info: #3b82f6;
+            --info-light: #dbeafe;
+            --dark: #1e293b;
+            --dark-light: #334155;
+            --gray: #94a3b8;
+            --gray-light: #f1f5f9;
+            --white: #ffffff;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ================= NOVA TELA DE LOGIN (SPLIT SCREEN PREMIUM) ================= */
+        .auth-layout {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: var(--bg);
+        }
+
+        .auth-brand {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-brand-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: radial-gradient(circle at 3px 3px, white 1px, transparent 0);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .auth-form-wrap {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            background: var(--white);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.03);
+            z-index: 10;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Estilos Premium para os Inputs do Login */
+        .auth-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: var(--gray);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .auth-input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px 0 48px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--dark);
+            background: var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .auth-input:focus + i, 
+        .auth-input-wrapper:focus-within i {
+            color: var(--primary);
+        }
+
+        .auth-input::placeholder {
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        /* Botão de Login Premium */
+        .btn-login-premium {
+            width: 100%;
+            height: 52px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            margin-top: 16px;
+            margin-bottom: 32px;
+        }
+
+        .btn-login-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-login-premium:active {
+            transform: translateY(0);
+        }
+
+        .mock-access-card {
+            padding: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .mock-access-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .mock-access-item:hover {
+            background: var(--white);
+            border-color: var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 900px) {
+            .auth-brand { display: none; }
+            .auth-form-wrap { max-width: 100%; }
+        }
+
+        /* ================= RESTANTE DO SISTEMA ================= */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            height: 80px; 
+        }
+
+        .sidebar-user {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-info span {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .nav-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+            padding: 8px 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            color: var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: var(--danger-light);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: 80px;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            background: var(--gray-light);
+            border-radius: var(--radius);
+            padding: 10px 16px;
+            width: 400px;
+            gap: 12px;
+        }
+
+        .header-search input {
+            border: none;
+            background: transparent;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .header-search input::placeholder {
+            color: var(--gray);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .header-icon:hover {
+            background: var(--gray-light);
+        }
+
+        .header-icon i {
+            color: var(--secondary);
+            font-size: 18px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 18px;
+            height: 18px;
+            background: var(--danger);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-content {
+            padding: 32px;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--secondary);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .card-icon.primary { background: var(--primary-light); color: var(--primary); }
+        .card-icon.success { background: var(--success-light); color: var(--success); }
+        .card-icon.warning { background: var(--warning-light); color: var(--warning); }
+        .card-icon.danger { background: var(--danger-light); color: var(--danger); }
+        .card-icon.info { background: var(--info-light); color: var(--info); }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .card-label {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .table-container {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .table-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 16px 24px;
+            text-align: left;
+        }
+
+        .table th {
+            background: var(--gray-light);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--secondary);
+        }
+
+        .table td {
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .table tr:hover td {
+            background: var(--gray-light);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: var(--success-light); color: var(--success); }
+        .badge-warning { background: var(--warning-light); color: var(--warning); }
+        .badge-danger { background: var(--danger-light); color: var(--danger); }
+        .badge-info { background: var(--info-light); color: var(--info); }
+        .badge-primary { background: var(--primary-light); color: var(--primary); }
+
+        .badge-priority {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-priority.alta { background: var(--danger-light); color: var(--danger); }
+        .badge-priority.media { background: var(--warning-light); color: var(--warning); }
+        .badge-priority.baixa { background: var(--success-light); color: var(--success); }
+
+        .sla-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .sla-indicator.green { color: var(--success); }
+        .sla-indicator.yellow { color: var(--warning); }
+        .sla-indicator.red { color: var(--danger); }
+
+        .sla-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--white);
+            color: var(--secondary);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .modal-body {
+            padding: 24px;
+            max-height: calc(90vh - 140px);
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            color: var(--dark);
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .chat-container {
+            display: flex;
+            gap: 20px;
+            height: calc(100vh - 250px);
+            min-height: 500px;
+        }
+
+        .chat-sidebar {
+            width: 320px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-sidebar-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-sidebar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .queue-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .queue-item {
+            padding: 14px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .queue-item:hover {
+            background: var(--gray-light);
+        }
+
+        .queue-item.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .queue-item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .queue-item-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .queue-item-time {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .queue-item-info {
+            font-size: 12px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-main {
+            flex: 1;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .chat-user-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .chat-user-details span {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .chat-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--success);
+        }
+
+        .chat-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.bot {
+            background: var(--gray-light);
+            color: var(--dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.customer {
+            background: var(--primary);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.agent {
+            background: var(--success);
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .chat-input-area {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            resize: none;
+            min-height: 48px;
+            max-height: 120px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .chat-action-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .monitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .attendant-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .attendant-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .attendant-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .attendant-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .attendant-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .attendant-info span {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .attendant-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .attendant-status.free { color: var(--success); }
+        .attendant-status.busy { color: var(--danger); }
+
+        .attendant-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .attendant-stat {
+            text-align: center;
+        }
+
+        .attendant-stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .attendant-stat-label {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .report-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .report-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .report-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .report-desc {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .settings-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .settings-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .settings-body {
+            padding: 24px;
+        }
+
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .user-item:hover {
+            background: var(--gray-light);
+        }
+
+        .user-item-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .user-item-info {
+            flex: 1;
+        }
+
+        .user-item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-item-email {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .user-item-role {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+
+        .settings-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .settings-desc {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        .feedback-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .feedback-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .feedback-type.elogio { background: var(--success-light); color: var(--success); }
+        .feedback-type.atencao { background: var(--warning-light); color: var(--warning); }
+        .feedback-type.correcao { background: var(--danger-light); color: var(--danger); }
+
+        .feedback-date {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .feedback-content {
+            font-size: 14px;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .feedback-author {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 12px;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 32px;
+        }
+
+        .score-value {
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .score-stars {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 16px;
+        }
+
+        .score-stars i {
+            font-size: 24px;
+            color: var(--warning);
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .history-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .history-icon.success { background: var(--success-light); color: var(--success); }
+        .history-icon.warning { background: var(--warning-light); color: var(--warning); }
+        .history-icon.danger { background: var(--danger-light); color: var(--danger); }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .history-desc {
+            font-size: 13px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .history-meta {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .notifications-panel {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 360px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 200;
+        }
+
+        .notifications-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .notifications-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .notifications-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .notifications-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .notification-item:hover {
+            background: var(--gray-light);
+        }
+
+        .notification-item.unread {
+            background: var(--primary-light);
+        }
+
+        .notification-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .notification-icon.sla { background: var(--danger-light); color: var(--danger); }
+        .notification-icon.atend { background: var(--success-light); color: var(--success); }
+        .notification-icon.contrato { background: var(--info-light); color: var(--info); }
+        .notification-icon.feedback { background: var(--warning-light); color: var(--warning); }
+
+        .notification-content {
+            font-size: 13px;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .notification-time {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            background: var(--white);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toast-icon.sla { background: var(--danger-light); color: var(--danger); }
+        .toast-icon.atend { background: var(--success-light); color: var(--success); }
+        .toast-icon.info { background: var(--info-light); color: var(--info); }
+        .toast-icon.success { background: var(--success-light); color: var(--success); }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .toast-message {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            padding: 4px;
+        }
+
+        .load-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--success-light);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .load-indicator.medium { background: var(--warning-light); color: var(--warning); }
+        .load-indicator.high { background: var(--danger-light); color: var(--danger); }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .chat-container {
+                flex-direction: column;
+            }
+            .chat-sidebar {
+                width: 100%;
+                max-height: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 16px;
+            }
+            .header-search {
+                width: 100%;
+            }
+            .page-content {
+                padding: 16px;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .table-container {
+                overflow-x: auto;
+            }
+            .modal {
+                margin: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="loginScreen" class="auth-layout">
+        <div class="auth-brand">
+            <div class="auth-brand-pattern"></div>
+            <div style="z-index: 1;">
+                <img src="logo.png" alt="Paketá Logo" style="height: 48px; filter: brightness(0) invert(1);">
+            </div>
+            <div style="z-index: 1; max-width: 480px;">
+                <span style="display:inline-block; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.3); color: white; background: rgba(255,255,255,0.1); backdrop-filter: blur(4px);">Enterprise Suite v4.0</span>
+                <h1 style="font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1.5px;">O seu Centro de Comando Operacional.</h1>
+                <p style="font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.85);">Gestão da esteira de crédito e resolução de tickets com a nova plataforma otimizada para First Call Resolution.</p>
+            </div>
+            <div style="z-index: 1;"><p style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.6);">© 2026 Paketá. Ambiente Corporativo Seguro.</p></div>
+        </div>
+        
+        <div class="auth-form-wrap">
+            <div class="auth-box">
+                <img src="logo.png" alt="Paketá" style="height: 40px; margin-bottom: 32px; align-self: flex-start;">
+                <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 8px; color: var(--dark); letter-spacing: -0.5px;">Acesso Corporativo</h2>
+                <p style="color: var(--secondary); font-size: 16px; margin-bottom: 40px;">Insira suas credenciais para entrar.</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px;">E-mail Corporativo</label>
+                    <div class="auth-input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="emailInput" class="auth-input" placeholder="nome@paketa.com.br" value="coordenador@paketa.com.br">
+                    </div>
+                </div>
+                <div style="margin-bottom: 40px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <label style="font-size: 13px; font-weight: 600; color: var(--dark);">Senha de Acesso</label>
+                        <span style="color: var(--primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='var(--primary-dark)'" onmouseout="this.style.color='var(--primary)'">Esqueceu?</span>
+                    </div>
+                    <div class="auth-input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" class="auth-input" value="123456">
+                    </div>
+                </div>
+                
+                <button class="btn-login-premium" onclick="login('coordination')">
+                    Acessar a Plataforma <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </button>
+                
+                <div class="mock-access-card">
+                    <p style="font-size: 11px; font-weight: 700; color: var(--gray); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Acesso Rápido de Teste:</p>
+                    <div class="mock-access-item" onclick="login('coordination')">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center;"><i class="fas fa-user-tie"></i></div>
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 14px; font-weight: 600; color: var(--dark);">Gestor Operacional</span>
+                            <span style="font-size: 12px; color: var(--gray);">coordenador@paketa.com.br</span>
+                        </div>
+                    </div>
+                    <div class="mock-access-item" style="margin-top: 8px;" onclick="login('attendance')">
+                        <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center;"><i class="fas fa-headset"></i></div>
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 14px; font-weight: 600; color: var(--dark);">Atendente CX</span>
+                            <span style="font-size: 12px; color: var(--gray);">atendente@paketa.com.br</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="appContainer" class="app-container hidden">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="logo.png" alt="Paketá" style="height: 32px; max-width: 100%; object-fit: contain;">
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">CM</div>
+                <div class="user-info">
+                    <h4 id="userName">Carlos Mendes</h4>
+                    <span id="userRole">Coordenação</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav" id="sidebarNav"></nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sair
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-search">
+                    <i class="fas fa-search" style="color: var(--gray);"></i>
+                    <input type="text" placeholder="Buscar clientes, contratos, atendimentos..." id="globalSearch">
+                </div>
+                
+                <div class="header-actions">
+                    <div class="header-icon" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                        
+                        <div class="notifications-panel" id="notificationsPanel">
+                            <div class="notifications-header">
+                                <span class="notifications-title">Notificações</span>
+                                <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px;" onclick="markAllRead(event)">Marcar tudo</button>
+                            </div>
+                            <div class="notifications-list" id="notificationsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content" id="pageContent"></div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Título</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const currentUser = {
+            coordination: { name: 'Carlos Mendes', initials: 'CM', role: 'Coordenação' },
+            attendance: { name: 'Ana Paula Silva', initials: 'AP', role: 'Atendimento' }
+        };
+
+        let currentRole = null;
+        let currentPage = 'dashboard';
+        let currentChat = null;
+
+        const contracts = [
+            { id: 'CTR-001', client: 'João Silva Santos', sla: 45, status: 'novo', attendant: 'Ana Paula', priority: 'alta', value: 15000, margin: 2.5 },
+            { id: 'CTR-002', client: 'Maria Oliveira', sla: 120, status: 'em_analise', attendant: 'Pedro Santos', priority: 'media', value: 8500, margin: 3.2 },
+            { id: 'CTR-003', client: 'Carlos Rodrigues', sla: 180, status: 'aguardando_aprovacao', attendant: 'Ana Paula', priority: 'alta', value: 25000, margin: 2.1 },
+            { id: 'CTR-004', client: 'Pedro Almeida', sla: 30, status: 'aprovado', attendant: 'Julia Costa', priority: 'baixa', value: 5000, margin: 4.0 },
+            { id: 'CTR-005', client: 'Fernanda Lima', sla: 240, status: 'reprovado', attendant: 'Pedro Santos', priority: 'media', value: 12000, margin: 1.8 },
+            { id: 'CTR-006', client: 'Ricardo Souza', sla: 90, status: 'em_pagamento', attendant: 'Ana Paula', priority: 'media', value: 18000, margin: 2.8 },
+            { id: 'CTR-007', client: 'Juliana Pereira', sla: 15, status: 'novo', attendant: '-', priority: 'alta', value: 22000, margin: 2.3 },
+            { id: 'CTR-008', client: 'Marcos Ferreira', sla: 60, status: 'finalizado', attendant: 'Julia Costa', priority: 'baixa', value: 7500, margin: 3.5 }
+        ];
+
+        const queue = [
+            { id: 1, name: 'Roberto Carlos', time: 320, priority: 'alta', reason: 'Renegociação' },
+            { id: 2, name: 'Carla Dias', time: 180, priority: 'media', reason: 'Nova solicitação' },
+            { id: 3, name: 'Paulo Henrique', time: 90, priority: 'baixa', reason: 'Dúvida sobre contrato' },
+            { id: 4, name: 'Mariana Santos', time: 45, priority: 'alta', reason: 'Urgência - prazo' }
+        ];
+
+        const attendants = [
+            { id: 1, name: 'Ana Paula Silva', initials: 'AP', status: 'free', activeChats: 2, avgTime: 8, sla: 95 },
+            { id: 2, name: 'Pedro Santos', initials: 'PS', status: 'busy', activeChats: 4, avgTime: 12, sla: 88 },
+            { id: 3, name: 'Julia Costa', initials: 'JC', status: 'free', activeChats: 1, avgTime: 6, sla: 98 },
+            { id: 4, name: 'Marcos Vieira', initials: 'MV', status: 'busy', activeChats: 3, avgTime: 10, sla: 82 }
+        ];
+
+        const reports = [
+            { id: 1, title: 'SLA Médio', desc: 'Tempo médio de resposta por departamento', icon: 'fa-clock' },
+            { id: 2, title: 'Tempo de Atendimento', desc: 'Duração média dos atendimentos', icon: 'fa-phone' },
+            { id: 3, title: 'Performance por Atendente', desc: 'Métricas individuais de produtividade', icon: 'fa-users' },
+            { id: 4, title: 'Taxa de Conversão', desc: 'Percentual de contratos aprovados', icon: 'fa-chart-pie' },
+            { id: 5, title: 'Volume de Atendimentos', desc: 'Quantidade de atendimentos por período', icon: 'fa-chart-bar' }
+        ];
+
+        const users = [
+            { id: 1, name: 'Carlos Mendes', email: 'carlos@finconnect.com.br', role: 'coordenacao', initials: 'CM', maxChats: 10 },
+            { id: 2, name: 'Ana Paula Silva', email: 'ana@finconnect.com.br', role: 'atendimento', initials: 'AP', maxChats: 5 },
+            { id: 3, name: 'Pedro Santos', email: 'pedro@finconnect.com.br', role: 'atendimento', initials: 'PS', maxChats: 5 },
+            { id: 4, name: 'Julia Costa', email: 'julia@finconnect.com.br', role: 'atendimento', initials: 'JC', maxChats: 5 }
+        ];
+
+        const notifications = [
+            { id: 1, type: 'sla', title: 'SLA Crítico', message: 'Contrato CTR-003 está com SLA acima de 180 minutos', time: '5 min', read: false },
+            { id: 2, type: 'atend', title: 'Novo Atendimento', message: 'Roberto Carlos aguardando atendimento', time: '2 min', read: false },
+            { id: 3, type: 'contrato', title: 'Novo Contrato', message: 'Juliana Pereira enviou nova solicitação', time: '10 min', read: false },
+            { id: 4, type: 'feedback', title: 'Feedback Recebido', message: 'Coordenação enviou feedback sobre seu atendimento', time: '1 hora', read: true }
+        ];
+
+        const feedbacks = [
+            { id: 1, type: 'elogio', content: 'Atendimento excelente! Cliente muy satisfeito com a clareza das explicações.', author: 'Carlos Mendes', date: '02/04/2026' },
+            { id: 2, type: 'atencao', content: 'Atenção ao tempo de resposta. SLA está abaixo do esperado.', author: 'Carlos Mendes', date: '01/04/2026' },
+            { id: 3, type: 'correcao', content: 'Revisar linguagem utilizada com o cliente. Evitar termos técnicos.', author: 'Carlos Mendes', date: '30/03/2026' }
+        ];
+
+        const history = [
+            { id: 1, type: 'success', title: 'Contrato Aprovado', desc: 'Contrato CTR-004 aprovado com sucesso', date: '02/04/2026 14:30' },
+            { id: 2, type: 'warning', title: 'Solicitação de Ajuste', desc: 'Coordenação solicitou ajuste na margem do CTR-005', date: '02/04/2026 11:15' },
+            { id: 3, type: 'success', title: 'Atendimento Finalizado', desc: 'Atendimento com Maria Oliveira encerrado', date: '01/04/2026 16:45' },
+            { id: 4, type: 'danger', title: 'Contrato Reprovado', desc: 'Contrato CTR-005 reprovado por falta de documentação', date: '01/04/2026 09:20' }
+        ];
+
+        const chatMessages = {
+            1: [
+                { type: 'bot', text: 'Olá! Sou o assistente virtual da Paketá. Em que posso ajudá-lo hoje?', time: '10:30' },
+                { type: 'customer', text: 'Olá, preciso renegociar minha dívida.', time: '10:31' },
+                { type: 'bot', text: 'Entendido! Vou conectar você com um de nossos atendentes. Por favor, aguarde.', time: '10:31' }
+            ],
+            2: [
+                { type: 'bot', text: 'Bem-vindo à Paketá! Como posso ajudá-lo?', time: '10:15' },
+                { type: 'customer', text: 'Quero fazer um novo contrato.', time: '10:16' }
+            ]
+        };
+
+        const navItems = {
+            coordination: [
+                { id: 'dashboard', icon: 'fa-chart-line', label: 'Dashboard' },
+                { id: 'monitoring', icon: 'fa-desktop', label: 'Monitoramento' },
+                { id: 'reports', icon: 'fa-file-alt', label: 'Relatórios' },
+                { id: 'settings', icon: 'fa-cog', label: 'Configurações' }
+            ],
+            attendance: [
+                { id: 'attendances', icon: 'fa-headset', label: 'Atendimentos' },
+                { id: 'history', icon: 'fa-history', label: 'Histórico' },
+                { id: 'feedback', icon: 'fa-star', label: 'Feedback' },
+                { id: 'settings', icon: 'fa-cog', label: 'Configurações' }
+            ]
+        };
+
+        function login(role) {
+            currentRole = role;
+            const user = currentUser[role];
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userRole').textContent = user.role;
+            document.getElementById('userAvatar').textContent = user.initials;
+            document.getElementById('userAvatar').style.background = role === 'coordination' 
+                ? 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)'
+                : 'linear-gradient(135deg, var(--success) 0%, #059669 100%)';
+            
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appContainer').classList.remove('hidden');
+            
+            renderSidebar();
+            renderPage(currentRole === 'coordination' ? 'dashboard' : 'attendances');
+            renderNotifications();
+            updateNotificationBadge();
+        }
+
+        function logout() {
+            currentRole = null;
+            currentPage = 'dashboard';
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('appContainer').classList.add('hidden');
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebarNav');
+            const items = navItems[currentRole];
+            
+            let html = '<div class="nav-section"><div class="nav-section-title">Menu</div>';
+            
+            items.forEach(item => {
+                const isActive = currentPage === item.id ? 'active' : '';
+                html += `<div class="nav-item ${isActive}" onclick="navigate('${item.id}')">
+                    <i class="fas ${item.icon}"></i>
+                    <span>${item.label}</span>
+                </div>`;
+            });
+            
+            html += '</div>';
+            nav.innerHTML = html;
+        }
+
+        function navigate(page) {
+            currentPage = page;
+            renderSidebar();
+            renderPage(page);
+        }
+
+        function renderPage(page) {
+            const content = document.getElementById('pageContent');
+            
+            switch(page) {
+                case 'dashboard':
+                    content.innerHTML = renderDashboard();
+                    break;
+                case 'monitoring':
+                    content.innerHTML = renderMonitoring();
+                    break;
+                case 'reports':
+                    content.innerHTML = renderReports();
+                    break;
+                case 'settings':
+                    content.innerHTML = renderSettings();
+                    break;
+                case 'attendances':
+                    content.innerHTML = renderAttendances();
+                    break;
+                case 'history':
+                    content.innerHTML = renderHistory();
+                    break;
+                case 'feedback':
+                    content.innerHTML = renderFeedback();
+                    break;
+            }
+        }
+
+        function renderDashboard() {
+            const total = contracts.length;
+            const novos = contracts.filter(c => c.status === 'novo').length;
+            const filaAprovacao = contracts.filter(c => c.status === 'aguardando_aprovacao').length;
+            const slaMedio = Math.round(contracts.reduce((acc, c) => acc + c.sla, 0) / total);
+            const ativos = contracts.filter(c => ['em_analise', 'em_pagamento'].includes(c.status)).length;
+            const criticos = contracts.filter(c => c.sla > 180).length;
+
+            return `
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Visão geral dos contratos e atendimentos</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon primary">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">${total}</div>
+                        <div class="card-label">Total de Contratos</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon success">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">${novos}</div>
+                        <div class="card-label">Novos Contratos</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">${filaAprovacao}</div>
+                        <div class="card-label">Fila de Aprovação</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon info">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">${slaMedio}<span style="font-size: 14px; font-weight: 400;">min</span></div>
+                        <div class="card-label">SLA Médio</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon primary">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">${ativos}</div>
+                        <div class="card-label">Atendimentos Ativos</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon danger">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="card-value">${criticos}</div>
+                        <div class="card-label">Alertas Críticos</div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Contratos Recentes</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-filter"></i>
+                                Filtrar
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Novo Contrato
+                            </button>
+                        </div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>SLA</th>
+                                <th>Status</th>
+                                <th>Atendente</th>
+                                <th>Prioridade</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${contracts.map(c => `
+                                <tr>
+                                    <td><strong>${c.id}</strong></td>
+                                    <td>${c.client}</td>
+                                    <td>
+                                        <span class="sla-indicator ${c.sla < 60 ? 'green' : c.sla < 120 ? 'yellow' : 'red'}">
+                                            <span class="sla-dot"></span>
+                                            ${c.sla} min
+                                        </span>
+                                    </td>
+                                    <td><span class="badge badge-${getStatusBadge(c.status)}">${getStatusLabel(c.status)}</span></td>
+                                    <td>${c.attendant}</td>
+                                    <td><span class="badge-priority ${c.priority}">${c.priority}</span></td>
+                                    <td>
+                                        <button class="action-btn" onclick="openContractModal('${c.id}')">
+                                            <i class="fas fa-eye"></i>
+                                            Ver
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderMonitoring() {
+            return `
+                <div class="page-header">
+                    <h1 class="page-title">Monitoramento</h1>
+                    <p class="page-subtitle">Acompanhe a performance dos atendentes em tempo real</p>
+                </div>
+                
+                <div class="monitor-grid">
+                    ${attendants.map(a => `
+                        <div class="attendant-card">
+                            <div class="attendant-header">
+                                <div class="attendant-avatar" style="background: ${a.status === 'free' ? 'linear-gradient(135deg, var(--success) 0%, #059669 100%)' : 'linear-gradient(135deg, var(--danger) 0%, #dc2626 100%)'}">
+                                    ${a.initials}
+                                </div>
+                                <div class="attendant-info">
+                                    <h4>${a.name}</h4>
+                                    <span>${a.status === 'free' ? 'Livre' : 'Ocupado'}</span>
+                                </div>
+                                <div class="attendant-status ${a.status}">
+                                    <span class="chat-status-dot"></span>
+                                    ${a.status === 'free' ? 'Livre' : 'Ocupado'}
+                                </div>
+                            </div>
+                            <div class="attendant-stats">
+                                <div class="attendant-stat">
+                                    <div class="attendant-stat-value">${a.activeChats}</div>
+                                    <div class="attendant-stat-label">Ativos</div>
+                                </div>
+                                <div class="attendant-stat">
+                                    <div class="attendant-stat-value">${a.avgTime}m</div>
+                                    <div class="attendant-stat-label">Média</div>
+                                </div>
+                                <div class="attendant-stat">
+                                    <div class="attendant-stat-value">${a.sla}%</div>
+                                    <div class="attendant-stat-label">SLA</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderReports() {
+            return `
+                <div class="page-header">
+                    <h1 class="page-title">Relatórios</h1>
+                    <p class="page-subtitle">Gere e baixe relatórios detalhados</p>
+                </div>
+                
+                <div class="reports-grid">
+                    ${reports.map(r => `
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas ${r.icon}"></i>
+                            </div>
+                            <h3 class="report-title">${r.title}</h3>
+                            <p class="report-desc">${r.desc}</p>
+                            <div class="report-actions">
+                                <button class="btn btn-outline" onclick="generateReport('${r.title}')">
+                                    <i class="fas fa-cog"></i>
+                                    Gerar
+                                </button>
+                                <button class="btn btn-primary" onclick="downloadReport('${r.title}')">
+                                    <i class="fas fa-download"></i>
+                                    Baixar
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderSettings() {
+            if (currentRole === 'coordination') {
+                return `
+                    <div class="page-header">
+                        <h1 class="page-title">Configurações</h1>
+                        <p class="page-subtitle">Gerencie usuários e preferências do sistema</p>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="settings-header">
+                            <h3 class="settings-title">Usuários</h3>
+                        </div>
+                        <div class="settings-body">
+                            <div class="user-list">
+                                ${users.map(u => `
+                                    <div class="user-item">
+                                        <div class="user-item-avatar" style="background: ${u.role === 'coordenacao' ? 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)' : 'linear-gradient(135deg, var(--success) 0%, #059669 100%)'}">
+                                            ${u.initials}
+                                        </div>
+                                        <div class="user-item-info">
+                                            <div class="user-item-name">${u.name}</div>
+                                            <div class="user-item-email">${u.email}</div>
+                                        </div>
+                                        <div class="user-item-role">
+                                            <span class="badge badge-${u.role === 'coordenacao' ? 'primary' : 'success'}">
+                                                ${u.role === 'coordenacao' ? 'Coordenação' : 'Atendimento'}
+                                            </span>
+                                        </div>
+                                        <div class="user-item-actions">
+                                            <button class="btn btn-outline" onclick="editUser(${u.id})">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger" onclick="deleteUser(${u.id})">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="settings-header">
+                            <h3 class="settings-title">Limite de Atendimentos</h3>
+                        </div>
+                        <div class="settings-body">
+                            ${users.filter(u => u.role === 'atendimento').map(u => `
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-label">${u.name}</div>
+                                        <div class="settings-desc">Atendimentos simultâneos permitidos</div>
+                                    </div>
+                                    <select class="form-select" style="width: 100px;" onchange="updateMaxChats(${u.id}, this.value)">
+                                        <option value="3" ${u.maxChats === 3 ? 'selected' : ''}>3</option>
+                                        <option value="5" ${u.maxChats === 5 ? 'selected' : ''}>5</option>
+                                        <option value="8" ${u.maxChats === 8 ? 'selected' : ''}>8</option>
+                                        <option value="10" ${u.maxChats === 10 ? 'selected' : ''}>10</option>
+                                    </select>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="page-header">
+                        <h1 class="page-title">Configurações</h1>
+                        <p class="page-subtitle">Gerencie seu perfil e preferências</p>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="settings-header">
+                            <h3 class="settings-title">Perfil</h3>
+                        </div>
+                        <div class="settings-body">
+                            <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 24px;">
+                                <div class="user-avatar" style="width: 80px; height: 80px; font-size: 28px;">
+                                    AP
+                                </div>
+                                <div>
+                                    <button class="btn btn-outline">
+                                        <i class="fas fa-camera"></i>
+                                        Alterar Foto
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nome</label>
+                                <input type="text" class="form-input" value="Ana Paula Silva">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" value="ana@finconnect.com.br" disabled>
+                            </div>
+                            <button class="btn btn-primary">Salvar Alterações</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="settings-header">
+                            <h3 class="settings-title">Segurança</h3>
+                        </div>
+                        <div class="settings-body">
+                            <div class="form-group">
+                                <label class="form-label">Nova Senha</label>
+                                <input type="password" class="form-input" placeholder="Digite a nova senha">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Confirmar Senha</label>
+                                <input type="password" class="form-input" placeholder="Confirme a nova senha">
+                            </div>
+                            <button class="btn btn-primary">Alterar Senha</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderAttendances() {
+            const loadLevel = getLoadLevel();
+            
+            return `
+                <div class="page-header">
+                    <h1 class="page-title">Atendimentos</h1>
+                    <p class="page-subtitle">
+                        <span class="load-indicator ${loadLevel}">
+                            <i class="fas fa-circle" style="font-size: 8px;"></i>
+                            Carga: ${loadLevel === 'low' ? 'Leve' : loadLevel === 'medium' ? 'Média' : 'Alta'}
+                        </span>
+                    </p>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <div class="chat-sidebar-header">
+                            <div class="chat-sidebar-title">Fila de Espera (${queue.length})</div>
+                        </div>
+                        <div class="queue-list">
+                            ${queue.map((q, index) => `
+                                <div class="queue-item ${currentChat === q.id ? 'active' : ''}" onclick="selectChat(${q.id})">
+                                    <div class="queue-item-header">
+                                        <span class="queue-item-name">${q.name}</span>
+                                        <span class="queue-item-time">${Math.floor(q.time / 60)}:${(q.time % 60).toString().padStart(2, '0')}</span>
+                                    </div>
+                                    <div class="queue-item-info">
+                                        <span class="badge-priority ${q.priority}">${q.priority}</span>
+                                        <span>${q.reason}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="chat-main">
+                        ${currentChat ? `
+                            <div class="chat-header">
+                                <div class="chat-user-info">
+                                    <div class="chat-user-avatar">RC</div>
+                                    <div class="chat-user-details">
+                                        <h4>Roberto Carlos</h4>
+                                        <span>Cliente desde 2024</span>
+                                    </div>
+                                </div>
+                                <div class="chat-status">
+                                    <span class="chat-status-dot"></span>
+                                    Em atendimento
+                                </div>
+                            </div>
+                            
+                            <div class="chat-messages" id="chatMessages">
+                                ${renderChatMessages(currentChat)}
+                            </div>
+                            
+                            <div class="chat-input-area">
+                                <div class="chat-input-wrapper">
+                                    <textarea class="chat-input" placeholder="Digite sua mensagem..." id="messageInput" onkeypress="handleMessageKeypress(event)"></textarea>
+                                    <div class="chat-actions">
+                                        <button class="chat-action-btn" title="Enviar Boleto" onclick="sendMock('boleto')">
+                                            <i class="fas fa-barcode"></i>
+                                        </button>
+                                        <button class="chat-action-btn" title="Enviar PIX" onclick="sendMock('pix')">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </button>
+                                        <button class="chat-action-btn" title="Enviar Contrato" onclick="sendMock('contrato')">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </button>
+                                        <button class="chat-action-btn btn-primary" title="Enviar" onclick="sendMessage()">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : `
+                            <div style="display: flex; align-items: center; justify-content: center; height: 100%; flex-direction: column; color: var(--gray);">
+                                <i class="fas fa-comments" style="font-size: 48px; margin-bottom: 16px;"></i>
+                                <p>Selecione um cliente na fila para iniciar o atendimento</p>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderChatMessages(chatId) {
+            const messages = chatMessages[chatId] || [];
+            return messages.map(m => `
+                <div class="message ${m.type}">
+                    ${m.text}
+                    <div class="message-time">${m.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderHistory() {
+            return `
+                <div class="page-header">
+                    <h1 class="page-title">Histórico</h1>
+                    <p class="page-subtitle">Histórico completo de atendimentos</p>
+                </div>
+                
+                <div class="history-list">
+                    ${history.map(h => `
+                        <div class="history-item">
+                            <div class="history-icon ${h.type}">
+                                <i class="fas ${h.type === 'success' ? 'fa-check' : h.type === 'warning' ? 'fa-exclamation' : 'fa-times'}"></i>
+                            </div>
+                            <div class="history-content">
+                                <div class="history-title">${h.title}</div>
+                                <div class="history-desc">${h.desc}</div>
+                                <div class="history-meta">${h.date}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderFeedback() {
+            const avgScore = 4.2;
+            
+            return `
+                <div class="page-header">
+                    <h1 class="page-title">Feedback</h1>
+                    <p class="page-subtitle">Avaliações e comentários da coordenação</p>
+                </div>
+                
+                <div class="cards-grid" style="margin-bottom: 32px;">
+                    <div class="card">
+                        <div class="score-display">
+                            <div class="score-value">${avgScore}</div>
+                            <div class="score-label">Nota Média</div>
+                            <div class="score-stars">
+                                ${Array(5).fill(0).map((_, i) => `<i class="fas fa-star${i < Math.floor(avgScore) ? '' : '-half-alt'}"></i>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                ${feedbacks.map(f => `
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <span class="feedback-type ${f.type}">
+                                <i class="fas ${f.type === 'elogio' ? 'fa-star' : f.type === 'atencao' ? 'fa-exclamation-triangle' : 'fa-times-circle'}"></i>
+                                ${f.type === 'elogio' ? 'Elogio' : f.type === 'atencao' ? 'Ponto de Atenção' : 'Correção'}
+                            </span>
+                            <span class="feedback-date">${f.date}</span>
+                        </div>
+                        <div class="feedback-content">${f.content}</div>
+                        <div class="feedback-author">Por ${f.author}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function openContractModal(contractId) {
+            const contract = contracts.find(c => c.id === contractId);
+            if (!contract) return;
+            
+            document.getElementById('modalTitle').textContent = `Detalhes do Contrato ${contract.id}`;
+            document.getElementById('modalBody').innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Cliente</label>
+                        <input type="text" class="form-input" value="${contract.client}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Valor</label>
+                        <input type="text" class="form-input" value="R$ ${contract.value.toLocaleString('pt-BR')}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Margem</label>
+                        <input type="text" class="form-input" value="${contract.margin}%" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Prioridade</label>
+                        <span class="badge-priority ${contract.priority}">${contract.priority}</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <span class="badge badge-${getStatusBadge(contract.status)}">${getStatusLabel(contract.status)}</span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Histórico</label>
+                    <div style="background: var(--gray-light); padding: 12px; border-radius: var(--radius); font-size: 13px;">
+                        <div style="margin-bottom: 8px;">• ${new Date().toLocaleDateString('pt-BR')} - Contrato criado</div>
+                        <div style="margin-bottom: 8px;">• ${new Date().toLocaleDateString('pt-BR')} - Enviado para análise</div>
+                        <div>• ${new Date().toLocaleDateString('pt-BR')} - Status atualizado</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Mensagem do Atendente</label>
+                    <textarea class="form-input" rows="3" placeholder="Observações do atendimento..."></textarea>
+                </div>
+            `;
+            document.getElementById('modalFooter').innerHTML = `
+                <button class="btn btn-danger" onclick="updateContractStatus('${contract.id}', 'reprovado')">
+                    <i class="fas fa-times"></i>
+                    Reprovar
+                </button>
+                <button class="btn btn-outline" onclick="updateContractStatus('${contract.id}', 'aguardando_aprovacao')">
+                    <i class="fas fa-edit"></i>
+                    Solicitar Ajuste
+                </button>
+                <button class="btn btn-success" onclick="updateContractStatus('${contract.id}', 'aprovado')">
+                    <i class="fas fa-check"></i>
+                    Aprovar
+                </button>
+            `;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function selectChat(chatId) {
+            currentChat = chatId;
+            renderPage('attendances');
+            setTimeout(() => {
+                const messagesContainer = document.getElementById('chatMessages');
+                if (messagesContainer) {
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            }, 100);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text || !currentChat) return;
+            
+            if (!chatMessages[currentChat]) {
+                chatMessages[currentChat] = [];
+            }
+            
+            const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            chatMessages[currentChat].push({ type: 'agent', text, time });
+            
+            input.value = '';
+            renderPage('attendances');
+            
+            setTimeout(() => {
+                const messagesContainer = document.getElementById('chatMessages');
+                if (messagesContainer) {
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            }, 100);
+        }
+
+        function handleMessageKeypress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function sendMock(type) {
+            const messages = {
+                boleto: 'Boleto gerado com sucesso! Você receberá por email.',
+                pix: 'Chave PIX enviada para o cliente.',
+                contrato: 'Contrato PDF enviado para assinatura.'
+            };
+            
+            const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            
+            if (!chatMessages[currentChat]) {
+                chatMessages[currentChat] = [];
+            }
+            chatMessages[currentChat].push({ type: 'agent', text: messages[type], time });
+            
+            renderPage('attendances');
+            
+            setTimeout(() => {
+                const messagesContainer = document.getElementById('chatMessages');
+                if (messagesContainer) {
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            }, 100);
+            
+            showToast('success', 'Enviado', messages[type]);
+        }
+
+        function renderNotifications() {
+            const list = document.getElementById('notificationsList');
+            list.innerHTML = notifications.map(n => `
+                <div class="notification-item ${n.read ? '' : 'unread'}" onclick="markAsRead(${n.id})">
+                    <div class="notification-icon ${n.type}">
+                        <i class="fas ${getNotificationIcon(n.type)}"></i>
+                    </div>
+                    <div>
+                        <div class="notification-content"><strong>${n.title}</strong></div>
+                        <div style="font-size: 12px; color: var(--secondary);">${n.message}</div>
+                        <div class="notification-time">${n.time}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationsPanel');
+            panel.classList.toggle('active');
+        }
+
+        function markAsRead(id) {
+            const notif = notifications.find(n => n.id === id);
+            if (notif) notif.read = true;
+            updateNotificationBadge();
+            renderNotifications();
+        }
+
+        function markAllRead(event) {
+            event.stopPropagation();
+            notifications.forEach(n => n.read = true);
+            updateNotificationBadge();
+            renderNotifications();
+        }
+
+        function updateNotificationBadge() {
+            const unread = notifications.filter(n => !n.read).length;
+            document.getElementById('notificationBadge').textContent = unread;
+            document.getElementById('notificationBadge').style.display = unread > 0 ? 'flex' : 'none';
+        }
+
+        function getStatusBadge(status) {
+            const map = {
+                'novo': 'info',
+                'em_analise': 'warning',
+                'aguardando_aprovacao': 'primary',
+                'aprovado': 'success',
+                'reprovado': 'danger',
+                'em_pagamento': 'info',
+                'finalizado': 'success'
+            };
+            return map[status] || 'info';
+        }
+
+        function getStatusLabel(status) {
+            const map = {
+                'novo': 'Novo',
+                'em_analise': 'Em Análise',
+                'aguardando_aprovacao': 'Aguardando Aprovação',
+                'aprovado': 'Aprovado',
+                'reprovado': 'Reprovado',
+                'em_pagamento': 'Em Pagamento',
+                'finalizado': 'Finalizado'
+            };
+            return map[status] || status;
+        }
+
+        function getNotificationIcon(type) {
+            const map = {
+                'sla': 'fa-exclamation-triangle',
+                'atend': 'fa-headset',
+                'contrato': 'fa-file-contract',
+                'feedback': 'fa-star'
+            };
+            return map[type] || 'fa-bell';
+        }
+
+        function getLoadLevel() {
+            const activeChats = 3;
+            if (activeChats <= 2) return 'low';
+            if (activeChats <= 4) return 'medium';
+            return 'high';
+        }
+
+        function updateContractStatus(contractId, newStatus) {
+            const contract = contracts.find(c => c.id === contractId);
+            if (contract) {
+                contract.status = newStatus;
+                showToast('success', 'Contrato Atualizado', `Status alterado para ${getStatusLabel(newStatus)}`);
+                closeModal();
+                renderPage('dashboard');
+            }
+        }
+
+        function generateReport(title) {
+            showToast('info', 'Gerando Relatório', `O relatório de ${title} está sendo gerado...`);
+        }
+
+        function downloadReport(title) {
+            showToast('success', 'Download', `Relatório de ${title} baixado com sucesso!`);
+        }
+
+        function editUser(id) {
+            showToast('info', 'Editar Usuário', 'Funcionalidade em desenvolvimento');
+        }
+
+        function deleteUser(id) {
+            if (confirm('Tem certeza que deseja excluir este usuário?')) {
+                showToast('success', 'Usuário Excluído', 'Usuário removido com sucesso');
+            }
+        }
+
+        function updateMaxChats(userId, maxChats) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.maxChats = parseInt(maxChats);
+                showToast('success', 'Configuração Atualizada', `Limite alterado para ${maxChats} atendimentos`);
+            }
+        }
+
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div class="toast-icon ${type}">
+                    <i class="fas ${type === 'success' ? 'fa-check' : type === 'info' ? 'fa-info' : 'fa-exclamation-triangle'}"></i>
+                </div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNotificationBadge();
+            
+            document.getElementById('globalSearch').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    showToast('info', 'Busca', `Pesquisando por: "${this.value}"`);
+                }
+            });
+            
+            document.getElementById('modalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
